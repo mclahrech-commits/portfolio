@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Lahrech Moustafa, a student at ESI SBA and creative developer building modern, animated web experiences."
+  />
+  <title>Lahrech Moustafa | Creative Developer &amp; UI/UX Designer</title>
+
+  <!-- Google Fonts: Playfair Display (display), Inter (body), Cairo (Arabic subtitle) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="icon" href="data:," />
+  <link
+    rel="preload"
+    href="./fonts/KelanyRafenzaDEMO-Regular.ttf"
+    as="font"
+    type="font/ttf"
+    crossorigin
+  />
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ===================================================================
+       HEADER / FIXED NAVIGATION
+       Transparent over hero; gains subtle blur backdrop after scrolling
+       =================================================================== -->
+  <header class="site-header" id="site-header">
+    <nav class="nav container" aria-label="Primary navigation">
+      <a href="#hero" class="nav__brand" aria-label="Lahrech Moustafa — Home">
+        <span class="nav__initials">LM</span><span class="nav__dot" aria-hidden="true">.</span>
+      </a>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        type="button"
+        class="nav__toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav__toggle-bar"></span>
+        <span class="nav__toggle-bar"></span>
+      </button>
+
+      <!-- Desktop & Mobile Nav Links -->
+      <ul class="nav__links" id="nav-menu">
+        <li><a href="#projects" class="nav__link">Work</a></li>
+        <li><a href="#stack" class="nav__link">Stack</a></li>
+        <li><a href="#next-section" class="nav__link">About</a></li>
+        <li><a href="mailto:mosfa077@gmail.com" class="nav__link nav__link--cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- =================================================================
+         SECTION 1: HERO — HOVER IMAGE REVEAL + SPOTLIGHT
+         ================================================================= -->
+    <section class="hero" id="hero" aria-label="Introduction">
+      <!-- Layer 1 (Bottom): Vivid creative portrait revealed via canvas mask on desktop -->
+      <div class="hero__media" aria-hidden="true">
+        <img
+          src="./images/hero-bottom.jpg"
+          alt=""
+          class="hero__img hero__bottom"
+          width="768"
+          height="1372"
+          decoding="async"
+          fetchpriority="high"
+          onerror="console.error('Hero image failed to load: ' + this.getAttribute('src')); this.classList.add('is-img-broken');"
+        />
+
+        <!-- Layer 2 (Top): Dark moody portrait overlay (stays at 0.88 opacity on desktop) -->
+        <img
+          src="./images/hero-top.jpg"
+          alt="Classical ink illustration of a helmeted warrior representing creative craftsmanship"
+          class="hero__img hero__top"
+          width="1146"
+          height="2047"
+          decoding="async"
+          fetchpriority="high"
+          onerror="console.error('Hero image failed to load: ' + this.getAttribute('src')); this.classList.add('is-img-broken');"
+        />
+
+        <!-- Layer 2b (Canvas Trail Reveal): Reveals bottom image only inside fading cursor trail -->
+        <canvas class="hero__canvas" id="hero-reveal-canvas"></canvas>
+
+        <!-- Layer 3: Wine-red palette color tint over both images -->
+        <div class="hero__tint"></div>
+
+        <!-- Layer 4: Readability gradient behind the text side -->
+        <div class="hero__readability"></div>
+
+        <!-- Subtle brown-red halo around the cursor spotlight -->
+        <div class="hero__spotlight-ring"></div>
+      </div>
+
+      <!-- Layer 5: Hero Content -->
+      <div class="hero__inner container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-line--1">
+                Creative Developer <span class="glyph-fallback">&amp;</span> UI<span class="glyph-fallback">/</span>UX Designer
+              </span>
+            </span>
+          </p>
+
+          <h1 class="hero__title">
+            <span class="reveal-mask"><span class="reveal-line reveal-line--2">Lahrech</span></span>
+            <span class="reveal-mask"><span class="reveal-line reveal-line--3">Moustafa</span></span>
+          </h1>
+
+          <p class="hero__intro">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-line--4">
+                I build modern, animated web experiences with a focus on motion and clean UX.
+              </span>
+            </span>
+          </p>
+
+          <p class="hero__edu">
+            <span class="reveal-mask">
+              <span class="reveal-line reveal-line--5">Student at ESI SBA</span>
+            </span>
+          </p>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>View my work</span>
+            </a>
+            <a href="mailto:mosfa077@gmail.com" class="btn btn--ghost">
+              <span>Contact me</span>
+            </a>
+          </div>
+
+          <div class="social-links hero__socials" aria-label="Social and contact links">
+            <a
+              href="https://github.com/mclahrech-commits"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="GitHub profile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+              </svg>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/mosfa-lahrech-18b86036b/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-link"
+              aria-label="LinkedIn profile"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+              </svg>
+            </a>
+            <a
+              href="mailto:mosfa077@gmail.com"
+              class="social-link"
+              aria-label="Send email"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle scroll invitation at bottom -->
+      <a href="#projects" class="hero__scroll" aria-label="Scroll down to selected projects">
+        <span class="hero__scroll-label">Scroll</span>
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- =================================================================
+         SECTION 2: PROJECTS TIMELINE — SCROLL-DRAWN WINDING LINE
+         ================================================================= -->
+    <section class="projects section" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="section-eyebrow">Selected Work</p>
+          <h2 class="section-title" id="projects-heading">Projects</h2>
+        </header>
+
+        <!-- Winding timeline wrapper: SVG path + JS-rendered project cards -->
+        <div class="timeline" id="timeline">
+          <svg
+            class="timeline__svg"
+            id="timeline-svg"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <defs>
+              <filter id="timeline-glow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="4" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <!-- Faint background track showing where the path winds -->
+            <path class="timeline__track" id="timeline-track" d="" />
+            <!-- Active scroll-drawn brown-red line -->
+            <path class="timeline__path" id="timeline-path" d="" />
+            <!-- Glowing tip halo + core dot following drawn length -->
+            <circle class="timeline__tip-halo" id="timeline-tip-halo" cx="-50" cy="-50" r="13" />
+            <circle class="timeline__tip" id="timeline-tip" cx="-50" cy="-50" r="4.5" filter="url(#timeline-glow)" />
+            <!-- Terminal node leading into the next section -->
+            <circle class="timeline__end-node" id="timeline-end-node" cx="-50" cy="-50" r="6" />
+          </svg>
+
+          <!-- Project nodes and cards injected dynamically from main.js -->
+          <ol class="timeline__list" id="timeline-list" aria-label="Project timeline"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SECTION 3: TECH STACK — INFINITE HORIZONTAL MARQUEE
+         ================================================================= -->
+    <section class="stack section" id="stack" aria-labelledby="stack-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="section-eyebrow">Tools &amp; Technologies</p>
+          <h2 class="section-title" id="stack-heading">My Stack</h2>
+        </header>
+      </div>
+
+      <!-- Dual opposite-direction marquee tracks populated from main.js -->
+      <div class="marquee-wrapper" id="marquee-wrapper">
+        <div class="marquee marquee--forward" aria-label="Core web technologies">
+          <div class="marquee__track" id="marquee-row-1"></div>
+        </div>
+
+        <div class="marquee marquee--reverse" aria-label="Design, tooling and AI technologies">
+          <div class="marquee__track" id="marquee-row-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         PLACEHOLDER SECTION — RESERVED FOR FUTURE SECTIONS
+         (e.g. About, Experience, Testimonials, or Interactive Case Studies)
+         ================================================================= -->
+    <section
+      id="next-section"
+      class="next-section"
+      aria-label="Upcoming portfolio section placeholder"
+    >
+      <!-- Intentionally empty placeholder for upcoming sections -->
+    </section>
+  </main>
+
+  <!-- ===================================================================
+       MINIMAL FOOTER / CONTACT ANCHOR
+       =================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <p class="site-footer__name">Lahrech Moustafa</p>
+        <p class="site-footer__tagline">Creative Developer &amp; UI/UX Designer &middot; Student at ESI SBA</p>
+      </div>
+
+      <div class="social-links site-footer__socials" aria-label="Footer social and contact links">
+        <a
+          href="https://github.com/mclahrech-commits"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="GitHub profile"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+        </a>
+        <a
+          href="https://www.linkedin.com/in/mosfa-lahrech-18b86036b/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="social-link"
+          aria-label="LinkedIn profile"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+        </a>
+        <a
+          href="mailto:mosfa077@gmail.com"
+          class="social-link"
+          aria-label="Send email"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+          </svg>
+        </a>
+      </div>
+
+      <p class="site-footer__copy">
+        &copy; <span id="footer-year">2026</span> Lahrech Moustafa. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>
