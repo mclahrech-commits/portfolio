@@ -37,6 +37,13 @@
       tags: ['Web Platform', 'Agriculture', 'Marketplace'],
       link: 'https://github.com/mclahrech-commits/Rura',
       image: './assets/images/project-2.svg'
+    },
+    {
+      name: 'RAG-based AI Chatbot',
+      description: 'A retrieval-augmented generation (RAG) medical AI chatbot built to run directly in the terminal.',
+      tags: ['Python', 'RAG', 'AI', 'CLI'],
+      link: 'https://github.com/mclahrech-commits/RAG-based-AI-Chatbot',
+      image: './assets/images/project-3.svg'
     }
   ];
 
